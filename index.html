@@ -2,700 +2,725 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Raja Technology - Innovative mobile app development, creative digital solutions and modern technology.">
-    <title>Raja Technology | Mobile App Developer</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <style>
-        :root {
-            --pink: #ec4899;
-            --pink-light: #fce7f3;
-            --green: #16a34a;
-            --green-light: #dcfce7;
-            --dark: #172033;
-            --gray: #64748b;
-            --white: #ffffff;
-            --bg: #fffafd;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'Poppins', sans-serif;
-            background: var(--bg);
-            color: var(--dark);
-            line-height: 1.7;
-        }
-
-        a {
-            text-decoration: none;
-        }
-
-        .container {
-            width: 90%;
-            max-width: 1150px;
-            margin: auto;
-        }
-
-        /* NAVBAR */
-
-        header {
-            background: rgba(255,255,255,0.95);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            box-shadow: 0 3px 20px rgba(0,0,0,0.05);
-        }
-
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            min-height: 75px;
-        }
-
-        .logo {
-            font-size: 25px;
-            font-weight: 800;
-            color: var(--dark);
-        }
-
-        .logo span {
-            color: var(--pink);
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 25px;
-            list-style: none;
-        }
-
-        .nav-links a {
-            color: var(--dark);
-            font-size: 14px;
-            font-weight: 500;
-            transition: .3s;
-        }
-
-        .nav-links a:hover {
-            color: var(--pink);
-        }
-
-        /* HERO */
-
-        .hero {
-            min-height: 580px;
-            display: flex;
-            align-items: center;
-            background:
-                radial-gradient(circle at 85% 20%, #dcfce7 0, transparent 30%),
-                radial-gradient(circle at 10% 90%, #fce7f3 0, transparent 30%);
-        }
-
-        .hero-content {
-            max-width: 780px;
-            padding: 90px 0;
-        }
-
-        .tag {
-            display: inline-block;
-            background: var(--green-light);
-            color: var(--green);
-            padding: 8px 18px;
-            border-radius: 30px;
-            font-size: 13px;
-            font-weight: 600;
-            margin-bottom: 22px;
-        }
-
-        .hero h1 {
-            font-size: clamp(38px, 6vw, 68px);
-            line-height: 1.2;
-            font-weight: 800;
-            margin-bottom: 22px;
-        }
-
-        .hero h1 span {
-            color: var(--pink);
-        }
-
-        .hero p {
-            color: var(--gray);
-            font-size: 16px;
-            max-width: 650px;
-            margin-bottom: 30px;
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 13px 27px;
-            border-radius: 9px;
-            background: var(--pink);
-            color: white;
-            font-weight: 600;
-            transition: .3s;
-            margin: 5px;
-        }
-
-        .btn:hover {
-            background: #db2777;
-            transform: translateY(-3px);
-        }
-
-        .btn-green {
-            background: var(--green);
-        }
-
-        .btn-green:hover {
-            background: #15803d;
-        }
-
-        /* GENERAL SECTIONS */
-
-        section {
-            padding: 85px 0;
-        }
-
-        .section-heading {
-            text-align: center;
-            margin-bottom: 45px;
-        }
-
-        .section-heading h2 {
-            font-size: 34px;
-            font-weight: 800;
-            margin-bottom: 10px;
-        }
-
-        .section-heading h2 span {
-            color: var(--pink);
-        }
-
-        .section-heading p {
-            color: var(--gray);
-            font-size: 14px;
-        }
-
-        /* ABOUT */
-
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 45px;
-            align-items: center;
-        }
-
-        .about-box {
-            background: white;
-            padding: 35px;
-            border-radius: 18px;
-            box-shadow: 0 8px 35px rgba(0,0,0,0.05);
-            border-left: 5px solid var(--pink);
-        }
-
-        .about-box h3 {
-            font-size: 24px;
-            margin-bottom: 15px;
-        }
-
-        .about-box p {
-            color: var(--gray);
-            font-size: 14px;
-            margin-bottom: 12px;
-        }
-
-        .highlight {
-            color: var(--green);
-            font-weight: 600;
-        }
-
-        .about-visual {
-            background: linear-gradient(135deg, #fce7f3, #dcfce7);
-            border-radius: 22px;
-            padding: 55px 25px;
-            text-align: center;
-        }
-
-        .about-visual .symbol {
-            font-size: 90px;
-        }
-
-        .about-visual h3 {
-            font-size: 25px;
-            margin-top: 15px;
-        }
-
-        /* SERVICES */
-
-        .services {
-            background: #fff4fa;
-        }
-
-        .cards {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 22px;
-        }
-
-        .card {
-            background: white;
-            padding: 30px 24px;
-            border-radius: 15px;
-            border: 1px solid #fce7f3;
-            transition: .3s;
-        }
-
-        .card:hover {
-            transform: translateY(-7px);
-            box-shadow: 0 12px 30px rgba(236,72,153,.10);
-        }
-
-        .card .icon {
-            font-size: 35px;
-            margin-bottom: 15px;
-        }
-
-        .card h3 {
-            font-size: 18px;
-            margin-bottom: 10px;
-        }
-
-        .card p {
-            font-size: 13px;
-            color: var(--gray);
-        }
-
-        /* PROJECT */
-
-        .project-box {
-            background: linear-gradient(135deg, #fce7f3, #dcfce7);
-            padding: 45px;
-            border-radius: 22px;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            align-items: center;
-            gap: 35px;
-        }
-
-        .app-icon {
-            width: 145px;
-            height: 145px;
-            background: white;
-            border-radius: 32px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 65px;
-            margin: auto;
-            box-shadow: 0 12px 30px rgba(0,0,0,.08);
-        }
-
-        .project-info h3 {
-            font-size: 30px;
-            margin: 12px 0;
-        }
-
-        .project-info p {
-            color: #526173;
-            font-size: 14px;
-            margin-bottom: 18px;
-        }
-
-        .features {
-            list-style: none;
-            margin-bottom: 20px;
-        }
-
-        .features li {
-            font-size: 14px;
-            margin-bottom: 7px;
-        }
-
-        .features li::before {
-            content: "✓ ";
-            color: var(--green);
-            font-weight: bold;
-        }
-
-        /* TECH */
-
-        .tech {
-            background: #f8fafc;
-        }
-
-        .tech-list {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
-
-        .tech-item {
-            background: white;
-            border: 1px solid #fbcfe8;
-            color: var(--dark);
-            padding: 12px 25px;
-            border-radius: 30px;
-            font-size: 14px;
-            font-weight: 600;
-            transition: .3s;
-        }
-
-        .tech-item:hover {
-            background: var(--green-light);
-            border-color: var(--green);
-        }
-
-        /* CONTACT */
-
-        .contact {
-            text-align: center;
-        }
-
-        .contact-box {
-            background: white;
-            max-width: 750px;
-            margin: auto;
-            padding: 40px 25px;
-            border-radius: 18px;
-            box-shadow: 0 8px 35px rgba(0,0,0,.06);
-        }
-
-        .contact-box p {
-            color: var(--gray);
-            margin: 12px 0 22px;
-        }
-
-        .contact-details {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 15px;
-            margin-top: 20px;
-        }
-
-        .contact-details a {
-            color: var(--green);
-            font-weight: 600;
-            font-size: 14px;
-        }
-
-        /* FOOTER */
-
-        footer {
-            background: var(--dark);
-            color: white;
-            text-align: center;
-            padding: 25px 10px;
-        }
-
-        footer span {
-            color: #f472b6;
-        }
-
-        footer p {
-            font-size: 13px;
-            color: #cbd5e1;
-        }
-
-        /* RESPONSIVE */
-
-        @media(max-width: 768px) {
-            .nav-links {
-                display: none;
-            }
-
-            .about-grid,
-            .project-box {
-                grid-template-columns: 1fr;
-            }
-
-            .cards {
-                grid-template-columns: 1fr;
-            }
-
-            .hero {
-                min-height: 500px;
-            }
-
-            .hero h1 {
-                font-size: 42px;
-            }
-
-            .section-heading h2 {
-                font-size: 28px;
-            }
-
-            .project-box {
-                padding: 30px 20px;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="description" content="Raja Haider Ali - Founder of Raja Technology, Mobile App Developer and creator of Length of Life Age Calculator.">
+
+<title>Raja Haider Ali | Raja Technology</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --pink: #ec4899;
+    --pink-light: #fce7f3;
+    --green: #16a34a;
+    --green-light: #dcfce7;
+    --dark: #172033;
+    --gray: #64748b;
+    --white: #ffffff;
+    --bg: #fffafd;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--bg);
+    color: var(--dark);
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+}
+
+.container {
+    width: 90%;
+    max-width: 1150px;
+    margin: auto;
+}
+
+/* NAVIGATION */
+
+header {
+    background: rgba(255,255,255,.96);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 20px rgba(0,0,0,.05);
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 75px;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--dark);
+}
+
+.logo span {
+    color: var(--pink);
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: var(--dark);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.nav-links a:hover {
+    color: var(--pink);
+}
+
+/* HERO */
+
+.hero {
+    min-height: 590px;
+    display: flex;
+    align-items: center;
+    background:
+        radial-gradient(circle at 85% 20%, #dcfce7, transparent 30%),
+        radial-gradient(circle at 10% 90%, #fce7f3, transparent 30%);
+}
+
+.hero-content {
+    max-width: 800px;
+    padding: 90px 0;
+}
+
+.tag {
+    display: inline-block;
+    background: var(--green-light);
+    color: var(--green);
+    padding: 8px 18px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 6vw, 68px);
+    line-height: 1.2;
+    font-weight: 800;
+    margin-bottom: 22px;
+}
+
+.hero h1 span {
+    color: var(--pink);
+}
+
+.hero p {
+    color: var(--gray);
+    font-size: 16px;
+    max-width: 650px;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 27px;
+    border-radius: 9px;
+    background: var(--pink);
+    color: white;
+    font-weight: 600;
+    transition: .3s;
+    margin: 5px;
+}
+
+.btn:hover {
+    background: #db2777;
+    transform: translateY(-3px);
+}
+
+.btn-green {
+    background: var(--green);
+}
+
+.btn-green:hover {
+    background: #15803d;
+}
+
+/* SECTIONS */
+
+section {
+    padding: 85px 0;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading h2 {
+    font-size: 34px;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.section-heading h2 span {
+    color: var(--pink);
+}
+
+.section-heading p {
+    color: var(--gray);
+    font-size: 14px;
+}
+
+/* ABOUT */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 45px;
+    align-items: center;
+}
+
+.about-box {
+    background: white;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 8px 35px rgba(0,0,0,.05);
+    border-left: 5px solid var(--pink);
+}
+
+.about-box h3 {
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.about-box p {
+    color: var(--gray);
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.highlight {
+    color: var(--green);
+    font-weight: 600;
+}
+
+.about-visual {
+    background: linear-gradient(135deg,#fce7f3,#dcfce7);
+    border-radius: 22px;
+    padding: 55px 25px;
+    text-align: center;
+}
+
+.about-visual .symbol {
+    font-size: 90px;
+}
+
+.about-visual h3 {
+    font-size: 25px;
+    margin-top: 15px;
+}
+
+/* SERVICES */
+
+.services {
+    background: #fff4fa;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 22px;
+}
+
+.card {
+    background: white;
+    padding: 30px 24px;
+    border-radius: 15px;
+    border: 1px solid #fce7f3;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 30px rgba(236,72,153,.10);
+}
+
+.card .icon {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.card p {
+    font-size: 13px;
+    color: var(--gray);
+}
+
+/* PROJECT */
+
+.project-box {
+    background: linear-gradient(135deg,#fce7f3,#dcfce7);
+    padding: 45px;
+    border-radius: 22px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 35px;
+}
+
+.app-icon {
+    width: 145px;
+    height: 145px;
+    background: white;
+    border-radius: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 65px;
+    margin: auto;
+    box-shadow: 0 12px 30px rgba(0,0,0,.08);
+}
+
+.project-info h3 {
+    font-size: 30px;
+    margin: 12px 0;
+}
+
+.project-info p {
+    color: #526173;
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.features {
+    list-style: none;
+    margin-bottom: 20px;
+}
+
+.features li {
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.features li::before {
+    content: "✓ ";
+    color: var(--green);
+    font-weight: bold;
+}
+
+/* TECHNOLOGIES */
+
+.tech {
+    background: #f8fafc;
+}
+
+.tech-list {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.tech-item {
+    background: white;
+    border: 1px solid #fbcfe8;
+    color: var(--dark);
+    padding: 12px 25px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.tech-item:hover {
+    background: var(--green-light);
+    border-color: var(--green);
+}
+
+/* CONTACT */
+
+.contact {
+    text-align: center;
+}
+
+.contact-box {
+    background: white;
+    max-width: 750px;
+    margin: auto;
+    padding: 40px 25px;
+    border-radius: 18px;
+    box-shadow: 0 8px 35px rgba(0,0,0,.06);
+}
+
+.contact-box p {
+    color: var(--gray);
+    margin: 12px 0 22px;
+}
+
+.contact-details {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.contact-details a {
+    color: var(--green);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+/* FOOTER */
+
+footer {
+    background: var(--dark);
+    color: white;
+    text-align: center;
+    padding: 25px 10px;
+}
+
+footer span {
+    color: #f472b6;
+}
+
+footer p {
+    font-size: 13px;
+    color: #cbd5e1;
+    margin: 4px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px) {
+
+    .nav-links {
+        display: none;
+    }
+
+    .about-grid,
+    .project-box {
+        grid-template-columns: 1fr;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        min-height: 500px;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+    }
+
+    .section-heading h2 {
+        font-size: 28px;
+    }
+
+    .project-box {
+        padding: 30px 20px;
+    }
+}
+</style>
 </head>
 
 <body>
 
-<header>
-    <div class="container">
-        <nav>
-            <a href="#" class="logo">Raja<span>Technology.</span></a>
+<!-- NAVBAR -->
 
-            <ul class="nav-links">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#services">Services</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
-    </div>
+<header>
+<div class="container">
+<nav>
+
+<a href="#home" class="logo">
+Raja<span>Technology.</span>
+</a>
+
+<ul class="nav-links">
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About Me</a></li>
+<li><a href="#services">Services</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+
+</nav>
+</div>
 </header>
 
-<!-- HERO SECTION -->
+<!-- HERO -->
 
 <section class="hero" id="home">
-    <div class="container">
-        <div class="hero-content">
+<div class="container">
+<div class="hero-content">
 
-            <span class="tag">Welcome to Raja Technology</span>
+<span class="tag">Welcome to Raja Technology</span>
 
-            <h1>
-                Building Digital<br>
-                Experiences with <span>Technology.</span>
-            </h1>
+<h1>
+Hi, I'm <span>Raja Haider Ali</span><br>
+Mobile App Developer
+</h1>
 
-            <p>
-                Welcome to Raja Technology, where creativity meets technology.
-                I am a mobile app developer passionate about building useful,
-                modern and user-friendly digital applications that make everyday
-                life easier.
-            </p>
+<p>
+I'm Raja Haider Ali, a passionate mobile application developer
+and the creator behind Raja Technology. I love transforming
+creative ideas into modern, useful and user-friendly digital
+applications. My mission is to build technology that makes
+everyday life easier.
+</p>
 
-            <a href="#projects" class="btn">Explore My Work</a>
-            <a href="#contact" class="btn btn-green">Contact Me</a>
+<a href="#projects" class="btn">Explore My Work</a>
+<a href="#contact" class="btn btn-green">Contact Me</a>
 
-        </div>
-    </div>
+</div>
+</div>
 </section>
 
-<!-- ABOUT SECTION -->
+<!-- ABOUT -->
 
 <section id="about">
-    <div class="container">
+<div class="container">
 
-        <div class="section-heading">
-            <h2>About <span>Raja Technology</span></h2>
-            <p>Passion for technology. Vision for innovation.</p>
-        </div>
+<div class="section-heading">
+<h2>About <span>Me</span></h2>
+<p>Get to know the person behind Raja Technology.</p>
+</div>
 
-        <div class="about-grid">
+<div class="about-grid">
 
-            <div class="about-box">
-                <h3>Who We Are</h3>
+<div class="about-box">
 
-                <p>
-                    Raja Technology is a technology-focused brand dedicated
-                    to creating innovative mobile applications and digital
-                    solutions.
-                </p>
+<h3>Raja Haider Ali</h3>
 
-                <p>
-                    I am a mobile application developer who enjoys transforming
-                    creative ideas into practical digital products.
-                </p>
+<p>
+I am a mobile app developer with a passion for technology,
+creativity and digital innovation.
+</p>
 
-                <p>
-                    My goal is to develop applications that combine attractive
-                    designs, smooth experiences and useful features.
-                </p>
+<p>
+Through my brand <strong>Raja Technology</strong>,
+I aim to develop modern mobile applications and
+creative digital solutions.
+</p>
 
-                <p>
-                    <span class="highlight">Our Vision:</span>
-                    To create meaningful digital experiences through innovation,
-                    creativity and modern technology.
-                </p>
-            </div>
+<p>
+I believe technology should be simple, useful,
+accessible and enjoyable for everyone.
+</p>
 
-            <div class="about-visual">
-                <div class="symbol">💻</div>
-                <h3>Innovation & Creativity</h3>
-                <p>Turning Ideas Into Digital Reality</p>
-            </div>
+<p>
+My first featured mobile application is
+<strong>Length of Life</strong>, an age calculator
+designed with a beautiful pink and green theme.
+</p>
 
-        </div>
-    </div>
+<p>
+<span class="highlight">My Vision:</span>
+To turn innovative ideas into meaningful digital
+experiences and continuously grow as a developer.
+</p>
+
+</div>
+
+<div class="about-visual">
+<div class="symbol">👨‍💻</div>
+<h3>Raja Haider Ali</h3>
+<p>Mobile App Developer</p>
+<p>Founder - Raja Technology</p>
+</div>
+
+</div>
+</div>
 </section>
 
-<!-- SERVICES SECTION -->
+<!-- SERVICES -->
 
 <section class="services" id="services">
-    <div class="container">
+<div class="container">
 
-        <div class="section-heading">
-            <h2>My <span>Services</span></h2>
-            <p>Digital solutions designed with creativity and purpose.</p>
-        </div>
+<div class="section-heading">
+<h2>My <span>Services</span></h2>
+<p>Creative technology and digital solutions.</p>
+</div>
 
-        <div class="cards">
+<div class="cards">
 
-            <div class="card">
-                <div class="icon">📱</div>
-                <h3>Mobile App Development</h3>
-                <p>
-                    Developing modern mobile applications with
-                    user-friendly interfaces and useful features.
-                </p>
-            </div>
+<div class="card">
+<div class="icon">📱</div>
+<h3>Mobile App Development</h3>
+<p>
+Developing modern mobile applications with
+user-friendly interfaces and useful features.
+</p>
+</div>
 
-            <div class="card">
-                <div class="icon">🎨</div>
-                <h3>UI/UX Design</h3>
-                <p>
-                    Creating clean, attractive and intuitive
-                    user experiences for digital applications.
-                </p>
-            </div>
+<div class="card">
+<div class="icon">🎨</div>
+<h3>UI/UX Design</h3>
+<p>
+Creating clean, attractive and intuitive
+user experiences for digital applications.
+</p>
+</div>
 
-            <div class="card">
-                <div class="icon">💡</div>
-                <h3>Creative Solutions</h3>
-                <p>
-                    Turning innovative ideas into practical
-                    digital products and technology solutions.
-                </p>
-            </div>
+<div class="card">
+<div class="icon">💡</div>
+<h3>Creative Digital Solutions</h3>
+<p>
+Transforming innovative ideas into practical
+digital products and technology solutions.
+</p>
+</div>
 
-        </div>
-    </div>
+</div>
+</div>
 </section>
 
-<!-- PROJECT SECTION -->
+<!-- PROJECT -->
 
 <section id="projects">
-    <div class="container">
+<div class="container">
 
-        <div class="section-heading">
-            <h2>Featured <span>Project</span></h2>
-            <p>One of my mobile application projects.</p>
-        </div>
+<div class="section-heading">
+<h2>My Featured <span>Project</span></h2>
+<p>Introducing my mobile application.</p>
+</div>
 
-        <div class="project-box">
+<div class="project-box">
 
-            <div>
-                <div class="app-icon">⏳</div>
-            </div>
+<div>
+<div class="app-icon">⏳</div>
+</div>
 
-            <div class="project-info">
+<div class="project-info">
 
-                <span class="tag">My Mobile Application</span>
+<span class="tag">Mobile Application</span>
 
-                <h3>Length of Life</h3>
+<h3>Length of Life</h3>
 
-                <p>
-                    Length of Life is an age calculator mobile application
-                    designed to help users calculate their age based on
-                    their date of birth.
-                </p>
+<p>
+Length of Life is an age calculator mobile application
+created to help users calculate their age based on
+their date of birth.
+</p>
 
-                <p>
-                    The application features a beautiful pink and green
-                    color combination, providing a fresh, attractive
-                    and user-friendly interface.
-                </p>
+<p>
+The app features an attractive combination of pink
+and green colors with a simple, clean and
+user-friendly interface.
+</p>
 
-                <ul class="features">
-                    <li>Calculate age using date of birth</li>
-                    <li>Simple and user-friendly interface</li>
-                    <li>Attractive pink and green theme</li>
-                    <li>Modern and clean application design</li>
-                </ul>
+<ul class="features">
+<li>Calculate age using date of birth</li>
+<li>Simple and user-friendly interface</li>
+<li>Beautiful pink and green color theme</li>
+<li>Clean and modern application design</li>
+</ul>
 
-                <p><strong>Category:</strong> Mobile App / Age Calculator</p>
+<p><strong>Developer:</strong> Raja Haider Ali</p>
+<p><strong>Category:</strong> Mobile App / Age Calculator</p>
 
-            </div>
-        </div>
-    </div>
+</div>
+</div>
+</div>
 </section>
 
-<!-- TECHNOLOGY SECTION -->
+<!-- SKILLS -->
 
 <section class="tech">
-    <div class="container">
+<div class="container">
 
-        <div class="section-heading">
-            <h2>Technology & <span>Skills</span></h2>
-            <p>Tools and technologies used in digital development.</p>
-        </div>
+<div class="section-heading">
+<h2>Skills & <span>Technologies</span></h2>
+<p>My areas of interest and development.</p>
+</div>
 
-        <div class="tech-list">
-            <div class="tech-item">Mobile App Development</div>
-            <div class="tech-item">UI/UX Design</div>
-            <div class="tech-item">HTML5</div>
-            <div class="tech-item">CSS3</div>
-            <div class="tech-item">JavaScript</div>
-            <div class="tech-item">Git & GitHub</div>
-            <div class="tech-item">Responsive Design</div>
-        </div>
+<div class="tech-list">
+<div class="tech-item">Mobile App Development</div>
+<div class="tech-item">UI/UX Design</div>
+<div class="tech-item">HTML5</div>
+<div class="tech-item">CSS3</div>
+<div class="tech-item">JavaScript</div>
+<div class="tech-item">Git & GitHub</div>
+<div class="tech-item">Responsive Design</div>
+</div>
 
-    </div>
+</div>
 </section>
 
-<!-- CONTACT SECTION -->
+<!-- CONTACT -->
 
 <section class="contact" id="contact">
-    <div class="container">
+<div class="container">
 
-        <div class="section-heading">
-            <h2>Let's <span>Connect</span></h2>
-            <p>Have an idea or project? Let's make it happen.</p>
-        </div>
+<div class="section-heading">
+<h2>Let's <span>Connect</span></h2>
+<p>Have an idea or project? Let's make it happen.</p>
+</div>
 
-        <div class="contact-box">
+<div class="contact-box">
 
-            <h3>Get in Touch with Raja Technology</h3>
+<h3>Contact Raja Haider Ali</h3>
 
-            <p>
-                I am always interested in technology, creative ideas
-                and opportunities to build innovative digital products.
-                Feel free to connect.
-            </p>
+<p>
+I am always interested in technology, creative ideas
+and opportunities to build innovative digital products.
+Feel free to get in touch.
+</p>
 
-            <a href="mailto:your-email@example.com" class="btn">
-                Send an Email
-            </a>
+<a href="mailto:rajahaidera.ali@gmali.com" class="btn">
+Send Me an Email
+</a>
 
-            <div class="contact-details">
-                <a href="https://github.com/YOUR-USERNAME" target="_blank">
-                    GitHub Profile
-                </a>
+<div class="contact-details">
 
-                <a href="https://www.linkedin.com/" target="_blank">
-                    LinkedIn
-                </a>
-            </div>
+<a href="mailto:rajahaidera.ali@gmali.com">
+✉ rajahaidera.ali@gmali.com
+</a>
 
-        </div>
-    </div>
+<a href="https://github.com/rajahaideraali" target="_blank">
+GitHub Profile
+</a>
+
+</div>
+
+</div>
+</div>
 </section>
 
 <!-- FOOTER -->
 
 <footer>
-    <p>
-        © 2026 <span>Raja Technology</span>.
-        All Rights Reserved.
-    </p>
 
-    <p>Designed & Developed with ❤️ by Raja Technology</p>
+<p>
+© 2026 <span>Raja Technology</span>.
+All Rights Reserved.
+</p>
+
+<p>
+Designed & Developed by Raja Haider Ali ❤️
+</p>
+
 </footer>
 
 </body>
